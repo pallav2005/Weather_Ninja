@@ -1,1 +1,1 @@
-const API_KEY = "PASTE_YOUR_OPENWEATHERMAP_API_KEY_HERE";
+// No API key is required for the current static deployment.

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather & Packing Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="weather-effects" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="hero-block">
+          <div class="hero-badge">Live forecast • Smart packing</div>
+          <div class="brand-row">
+            <div class="brand-icon" aria-hidden="true">☁️</div>
+            <div class="brand-text">
+              <h1>Weather Ninja</h1>
+              <p>Plan your day smarter with weather insights and packing recommendations.</p>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <form id="searchForm" class="search-form" novalidate>
+            <div class="search-input-wrap">
+              <span class="search-icon" aria-hidden="true">🔎</span>
+              <input id="cityInput" type="text" placeholder="Search a city..." aria-label="Search city" />
+            </div>
+            <button id="searchBtn" class="search-submit" type="submit">Search</button>
+          </form>
+          <div class="secondary-actions">
+            <button id="locateBtn" class="icon-btn" type="button">📍 Use my location</button>
+            <button id="unitToggle" class="icon-btn toggle-btn" type="button" aria-pressed="false">°F</button>
+          </div>
+        </div>
+      </header>
+
+      <div id="historyList" class="history-list" aria-live="polite"></div>
+      <div id="loadingState" class="loading-state" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Preparing your forecast…</span>
+      </div>
+      <div id="errorMessage" class="error-message" role="alert" aria-live="polite"></div>
+
+      <main class="dashboard">
+        <section class="card current-card">
+          <header class="card-header">
+            <div>
+              <p class="section-eyebrow">Now</p>
+              <h2>Current Weather</h2>
+            </div>
+            <span id="currentBadge" class="badge">—</span>
+          </header>
+          <div id="currentWeather" class="weather-summary"></div>
+        </section>
+
+        <aside class="card packing-card">
+          <header class="card-header">
+            <div>
+              <p class="section-eyebrow">Packing</p>
+              <h2>Packing Suggestions</h2>
+            </div>
+          </header>
+          <div id="packingSuggestions" class="packing-list"></div>
+        </aside>
+
+        <section class="card forecast-card">
+          <header class="card-header">
+            <div>
+              <p class="section-eyebrow">Extended</p>
+              <h2>3-Day Forecast</h2>
+            </div>
+          </header>
+          <div id="forecastList" class="forecast-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
